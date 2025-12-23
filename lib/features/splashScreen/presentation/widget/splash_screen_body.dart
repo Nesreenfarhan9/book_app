@@ -1,9 +1,9 @@
 import 'package:bookapp/core/utils/app_image.dart';
-import 'package:bookapp/features/home/presentation/view/home_screen.dart';
+import 'package:bookapp/core/utils/app_router.dart';
 import 'package:bookapp/features/splashScreen/presentation/widget/sliding_text.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
+
+import 'package:go_router/go_router.dart';
 
 class SplashScreenBody extends StatefulWidget {
   const SplashScreenBody({super.key});
@@ -23,8 +23,6 @@ class _SplashScreenBodyState extends State<SplashScreenBody>
     navigateToHome();
   }
 
- 
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -32,7 +30,7 @@ class _SplashScreenBodyState extends State<SplashScreenBody>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Image.asset(AppImage.imageSplash),
-        const SizedBox(height: 5),
+
         AnimatedBuilder(
           animation: slidingAnimation,
           builder: (context, _) {
@@ -54,13 +52,10 @@ class _SplashScreenBodyState extends State<SplashScreenBody>
     ).animate(animationController);
     animationController.forward();
   }
-   void navigateToHome() {
-     Future.delayed(Duration(seconds: 2), () {
-      Get.to(
-        () => HomeScreen(),
-        transition: Transition.fade,
-        duration: Duration(milliseconds: 250),
-      );
+
+  void navigateToHome() {
+    Future.delayed(Duration(seconds: 2), () {
+      context.go(AppRouter.homeScreen);
     });
   }
 }
